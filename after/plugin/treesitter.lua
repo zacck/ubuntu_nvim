@@ -14,7 +14,9 @@ require('nvim-treesitter').install({
     'cmake',
     'asm',
     'latex',
-    'systemverilog'
+    'systemverilog',
+    'devicetree',
+    'kconfig',
 })
 
 vim.treesitter.language.register('systemverilog', {
@@ -36,6 +38,8 @@ vim.api.nvim_create_autocmd('FileType', {
         'verilog',
 	'systemverilog',
         'tex',
+        'dts',
+        'kconfig',
     },
     callback = function(args)
         pcall(vim.treesitter.start, args.buf)
