@@ -1,18 +1,43 @@
-require'nvim-treesitter.configs'.setup {
-  -- A list of parser names, or "all" (the listed parsers MUST always be installed)
-  ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline", "cmake" , "asm" , "verilog", "latex"},
+require('nvim-treesitter').setup({
+    install_dir = vim.fn.stdpath('data') .. '/site',
+})
 
-  -- Install parsers synchronously (only applied to `ensure_installed`)
-  sync_install = false,
+-- Install the parsers you use
+require('nvim-treesitter').install({
+    'c',
+    'lua',
+    'vim',
+    'vimdoc',
+    'query',
+    'markdown',
+    'markdown_inline',
+    'cmake',
+    'asm',
+    'latex',
+    'systemverilog'
+})
 
-  -- Automatically install missing parsers when entering buffer
-  -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-  auto_install = true,
+vim.treesitter.language.register('systemverilog', {
+    'verilog',
+    'systemverilog',
+})
 
-
-  highlight = {
-    enable = true,
-
-    additional_vim_regex_highlighting = false,
-  },
-}
+-- Enable Tree-sitter highlighting
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = {
+        'c',
+        'lua',
+        'vim',
+        'vimdoc',
+        'query',
+        'markdown',
+        'cmake',
+        'asm',
+        'verilog',
+	'systemverilog',
+        'tex',
+    },
+    callback = function(args)
+        pcall(vim.treesitter.start, args.buf)
+    end,
+})
